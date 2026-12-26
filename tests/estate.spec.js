@@ -189,7 +189,9 @@ test.describe("public estate journeys", () => {
     if ([429, 502, 503].includes(corpus.status())) {
       const evidence = [
         corpus.status(),
-        corpus.statusText(),
+        // Not statusText(): "Too Many Requests", "Bad Gateway" and
+        // "Service Unavailable" are the standard reason phrases and would match
+        // the pattern below with no explanation from the service at all.
         corpus.headers()["retry-after"]
           ? `retry-after ${corpus.headers()["retry-after"]}`
           : "",
